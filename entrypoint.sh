@@ -1,7 +1,5 @@
 #!/bin/bash
 
-set -e
-
 # Check all the gems are installed or install them.
 if ! bundle check; then
   echo "❌ Gems in Gemfile are not installed, installing..."
