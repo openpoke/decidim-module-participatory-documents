@@ -12,6 +12,13 @@ fi
 if [ ! -d "development_app" ]; then
   echo "Creating new Decidim app in /app/development_app"
   bundle exec rake development_app
+
+  if [ "${SEED:-false}" = "true" ]; then
+    echo "Seeding the database"
+    bin/rails db:seed
+  else
+    echo "⚠️ SEED is not set to true, skipping database seeding"
+  fi
 else
   echo "✅ development_app already exists, skipping creation"
 fi
