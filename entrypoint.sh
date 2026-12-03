@@ -24,7 +24,7 @@ bin/rails decidim_participatory_documents:install_mjs_initializer
 
 if [ -n "${DECIDIM_HOST:-}" ]; then
   echo "Updating host to ${DECIDIM_HOST}"
-  bin/rails runner 'Decidim::Organization.host.first.update_column(:host, ENV.fetch("DECIDIM_HOST"))'
+  bin/rails runner 'Decidim::Organization.first.update_column(:host, ENV.fetch("DECIDIM_HOST"))'
 else
   echo "⚠️ DECIDIM_HOST is not defined, skipping host update"
 fi
