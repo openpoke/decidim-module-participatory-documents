@@ -1,10 +1,8 @@
 window.toggleFullscreen = () => {
-  let viewer = document.getElementById("outerContainer");
-
   if (document.fullscreenElement) {
     document.exitFullscreen();
   } else {
-    viewer.requestFullscreen();
+    document.documentElement.requestFullscreen();
   }
 }
 
