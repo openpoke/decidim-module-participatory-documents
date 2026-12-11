@@ -10,7 +10,6 @@ on:
 env:
   RUBY_VERSION: 3.4.13
   NODE_VERSION: 22.14.0
-  CHROME_VERSION: 157.0.8103.78
   DISABLE_SPRING: 1
   SIMPLECOV: 1
   CI: "true"
@@ -43,17 +42,6 @@ jobs:
 
       - name: Install libvips
         run: sudo apt-get update && sudo apt-get install -y libvips libvips-tools
-
-      # Temporary: Chrome 158 breaks system specs with Capybara 3.40. Remove these two steps and
-      # CHROME_VERSION once the fix is released (decidim/decidim#18202 or teamcapybara/capybara#2868).
-      - name: Install Chrome ${{ env.CHROME_VERSION }}
-        run: |
-          wget --no-verbose -O /tmp/chrome.deb https://dl.google.com/linux/chrome/deb/pool/main/g/google-chrome-stable/google-chrome-stable_${{ env.CHROME_VERSION }}-1_amd64.deb
-          sudo apt-get install -y --allow-downgrades /tmp/chrome.deb
-          rm /tmp/chrome.deb
-
-      - uses: nanasess/setup-chromedriver@v2
-        name: Install the ChromeDriver for the installed Chrome
 
       - uses: ruby/setup-ruby@v1
         with:
